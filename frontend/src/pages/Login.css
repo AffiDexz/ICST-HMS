@@ -1,0 +1,133 @@
+/* ============================================================
+   ICST HMS — Login page styles (SCOPED, .lg- prefix only)
+   Cannot affect any other page. Matches the reference design.
+   ============================================================ */
+.lg-wrap{
+  --m:#8B1E3F; --md:#6D142F; --gold:#C89B3C;
+  --card:#FFFFFF; --bg:#F8FAFC; --text:#1E293B; --muted:#64748B; --line:#E7ECF2;
+  position:fixed; inset:0; display:flex; overflow:auto;
+  font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--text);
+}
+[data-theme="dark"] .lg-wrap{ --card:#1A1015; --bg:#0E0A10; --text:#F0E8EC; --muted:#B49AA4; --line:#2A1C22; }
+
+/* ---------- LEFT ---------- */
+.lg-left{
+  flex:0 0 60%; position:relative; z-index:1; overflow:hidden; color:#fff;
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+  padding:6vh 7vw 6vh 5vw;
+  background:
+    radial-gradient(135% 105% at 88% 20%,
+      rgba(109,20,47,.30) 0%,
+      rgba(109,20,47,.82) 50%,
+      rgba(74,14,37,.96) 100%),
+    url('/Campus.png') center/cover no-repeat;
+}
+.lg-inner{width:100%;max-width:640px;display:flex;flex-direction:column;gap:22px}
+.lg-left::before{ /* dotted grid top-left */
+  content:""; position:absolute; top:0; left:0; width:350px; height:350px; pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.99) 2.4px,transparent 3.6px); background-size:17px 17px;
+  -webkit-mask:linear-gradient(135deg,#000,transparent 68%); mask:linear-gradient(135deg,#000,transparent 68%); opacity:.5;
+}
+.lg-orb{position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none;animation:lgFloat 11s ease-in-out infinite}
+.lg-orb.a{width:320px;height:320px;bottom:-100px;right:4%;background:radial-gradient(circle,rgba(200,155,60,.32),transparent 70%)}
+.lg-orb.b{width:220px;height:220px;top:10%;right:22%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%);animation-delay:-4s}
+@keyframes lgFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-20px)}}
+
+.lg-brand{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;width:100%}
+.lg-emblem{height:250px;width:auto;filter:drop-shadow(0 12px 26px rgba(0,0,0,.45))}
+.lg-uni{text-align:center}
+
+
+.lg-title{position:relative;z-index:2;margin:-15px 0 0}
+.lg-title-line1{display:block;font-family:'Poppins';font-weight:800;font-size:clamp(3.6rem,4.6vw,8.9rem);line-height:1;letter-spacing:-1.5px}
+.lg-title-line2{display:block;font-family:'Poppins';font-weight:800;font-size:clamp(1.55rem,2.8vw,3rem);line-height:1.08;letter-spacing:-1px;margin-top:3px}
+.lg-title .g{background:linear-gradient(135deg,var(--gold),#f0cf87);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lg-desc{position:relative;z-index:2;max-width:480px;color:#f0dbe2;font-size:1rem;line-height:1.55;}
+
+.lg-feats{position:relative;z-index:2;display:flex;gap:80px;flex-wrap:nowrap;max-width:640px}
+.lg-feat{display:flex;gap:10px;align-items:flex-start;flex:0 0 auto}
+.lg-feat .fchip{min-width:40px;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(0,0,0,.15);border:1.5px solid var(--gold);color:var(--gold)}
+.lg-feat .fchip .icon{width:18px;height:18px}
+.lg-feat .ft strong{display:block;white-space:nowrap;color:#fff;font-size:.82rem;font-weight:700;font-family:'Poppins'}
+.lg-feat .ft small{display:block;max-width:140px;color:#e6cbd4;font-size:.7rem;line-height:1.4;margin-top:3px}
+
+.lg-contact{position:absolute;left:5vw;bottom:5vh;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:50px;color:#fff;font-size:.82rem}
+.lg-contact span.item{display:flex;align-items:center;gap:8px;color:#fff}
+.lg-contact .icon{width:15px;height:15px;color:#fff}
+.lg-contact .dot{color:rgba(255,255,255,.4);font-weight:300}
+
+/* ---------- CURVED GOLD DIVIDER — single bulge, peaks at vertical center ---------- */
+.lg-divider{
+  position:absolute; top:0; left:0; height:100%; width:65%; z-index:10; pointer-events:none;
+}
+
+.lg-divider .fill-bg{fill:var(--bg)}
+.lg-divider .fill-gold{fill:var(--gold)}
+
+.lg-right{
+  flex:1; position:relative; z-index:3; display:flex; align-items:center; justify-content:center;
+  padding:4vh 4vw; background:var(--bg);
+}
+.lg-theme{position:absolute;top:24px;right:30px;z-index:6;display:flex;align-items:center;gap:8px;border:none;cursor:pointer;
+  background:var(--m);color:#fff;border-radius:30px;padding:9px 17px;font-size:.8rem;font-weight:600;box-shadow:0 8px 20px rgba(139,30,63,.3);transition:.2s}
+.lg-theme:hover{background:var(--md)}
+.lg-theme .icon{width:15px;height:15px}
+
+.lg-card{width:100%;max-width:460px;background:var(--card);border-radius:22px;padding:40px 38px;
+  box-shadow:0 30px 70px rgba(15,23,43,.12);animation:lgUp .5s ease}
+@keyframes lgUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.lg-card h3{font-family:'Poppins';font-weight:800;font-size:1.95rem;margin:0 0 5px;color:var(--text)}
+.lg-card h3 .m{color:var(--m)}
+.lg-card .lg-sub{color:var(--muted);font-size:.92rem;margin-bottom:26px}
+
+.lg-roles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:22px}
+.lg-role{border:1.5px solid var(--line);border-radius:13px;padding:13px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  cursor:pointer;background:var(--card);color:var(--text);font-size:.78rem;font-weight:600;transition:.2s}
+.lg-role .icon{width:19px;height:19px}
+.lg-role:hover{border-color:var(--m);color:var(--m)}
+.lg-role.active{background:var(--m);border-color:var(--m);color:#fff;box-shadow:0 8px 20px rgba(139,30,63,.3)}
+
+.lg-field{position:relative;margin-bottom:16px}
+.lg-field .fi{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--muted);width:18px;height:18px;pointer-events:none}
+.lg-field input{width:100%;height:56px;padding:0 48px 0 46px;border:1.5px solid var(--line);border-radius:14px;
+  background:var(--card);color:var(--text);font-size:.95rem;outline:none;transition:.2s}
+.lg-field input::placeholder{color:var(--muted);opacity:.85}
+.lg-field input:focus{border-color:var(--m);box-shadow:0 0 0 4px rgba(139,30,63,.1)}
+.lg-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;
+  width:32px;height:32px;display:grid;place-items:center;border-radius:8px;transition:.15s}
+.lg-eye:hover{color:var(--m);background:var(--bg)}
+
+.lg-row{display:flex;align-items:center;justify-content:space-between;margin:4px 0 22px}
+.lg-check{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted);cursor:pointer;user-select:none}
+.lg-check input{width:16px;height:16px;accent-color:var(--m);cursor:pointer}
+.lg-forgot{color:var(--m);font-size:.86rem;font-weight:600;background:none;border:none;cursor:pointer;padding:0}
+
+.lg-btn{width:100%;height:56px;border:none;border-radius:14px;background:var(--m);color:#fff;font-family:'Poppins';font-weight:700;font-size:.98rem;
+  display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:.22s;box-shadow:0 12px 28px rgba(139,30,63,.3)}
+.lg-btn:hover{background:var(--md);transform:translateY(-2px)}
+.lg-btn:disabled{opacity:.75;cursor:not-allowed;transform:none}
+
+.lg-secure{margin-top:22px;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(139,30,63,.06)}
+.lg-secure .si{min-width:36px;width:36px;height:36px;border-radius:10px;background:rgba(139,30,63,.12);color:var(--m);display:grid;place-items:center}
+.lg-secure strong{color:var(--m);font-size:.84rem;display:block}
+.lg-secure small{color:var(--muted);font-size:.78rem}
+
+.lg-error{background:rgba(220,53,69,.1);border:1px solid rgba(220,53,69,.4);color:#c62b3b;padding:11px 14px;border-radius:12px;font-size:.84rem;margin-bottom:16px}
+.lg-note{background:rgba(200,155,60,.12);border:1px solid rgba(200,155,60,.4);color:#a3781b;padding:11px 14px;border-radius:12px;font-size:.84rem;margin-bottom:16px}
+
+/* ---------- responsive ---------- */
+@media(max-width:992px){
+  .lg-wrap{flex-direction:column;position:relative;min-height:100vh}
+  .lg-left{flex:none;padding:46px 30px 120px}
+  .lg-contact{position:static;margin-top:10px}
+  .lg-divider{display:none}
+  .lg-right{flex:none;padding:34px 20px;border-radius:26px 26px 0 0;box-shadow:0 -14px 40px rgba(0,0,0,.12)}
+  .lg-theme{top:16px;right:16px}
+}
+@media(max-width:560px){
+  .lg-roles{grid-template-columns:repeat(2,1fr)}
+  .lg-card{padding:30px 22px}
+  .lg-feats{gap:16px;flex-wrap:wrap}
+  .lg-feat{max-width:100%}
+}

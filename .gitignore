@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Environment files — contains your passwords, never upload
+backend/.env
+.env
+*.env
+
+# Build output
+frontend/dist/
+frontend/build/
+.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Uploaded files
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/

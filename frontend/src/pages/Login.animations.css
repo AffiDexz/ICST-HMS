@@ -1,0 +1,143 @@
+/* ============================================================
+   ICST Login — animation layer (additive, loaded after Login.css)
+   Pure CSS. Scoped under .lg-wrap so nothing leaks elsewhere.
+   ============================================================ */
+
+/* ---------- keyframes ---------- */
+@keyframes lgFadeUp   { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes lgFadeLeft { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: none; } }
+@keyframes lgFadeIn   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lgEmblem   { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(-1.5deg); } }
+@keyframes lgEmblemGlow {
+  0%,100% { filter: drop-shadow(0 12px 26px rgba(0,0,0,.45)) drop-shadow(0 0 0 rgba(200,155,60,0)); }
+  50%     { filter: drop-shadow(0 18px 32px rgba(0,0,0,.5))  drop-shadow(0 0 24px rgba(200,155,60,.6)); }
+}
+@keyframes lgShimmer  { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes lgSheen    { 0% { transform: translateX(-100%) skewX(-18deg); } 55%,100% { transform: translateX(320%) skewX(-18deg); } }
+@keyframes lgBtnShine { 0% { left: -70%; } 100% { left: 130%; } }
+@keyframes lgPulse    { 0%,100% { transform: scale(1); opacity: .55; } 50% { transform: scale(1.18); opacity: .85; } }
+@keyframes lgRise     { 0% { transform: translateY(0) scale(1); opacity: 0; } 12% { opacity: .9; } 100% { transform: translateY(-340px) scale(.4); opacity: 0; } }
+@keyframes lgDividerGlow { 0%,100% { opacity: .9; } 50% { opacity: 1; filter: drop-shadow(0 0 10px rgba(200,155,60,.5)); } }
+
+/* ---------- left panel: moving light sheen ---------- */
+.lg-wrap .lg-left { position: relative; overflow: hidden; }
+.lg-wrap .lg-left::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.06) 50%, transparent 70%);
+  transform: translateX(-100%); animation: lgSheen 9s ease-in-out 1.2s infinite;
+}
+.lg-wrap .lg-inner { position: relative; z-index: 2; }
+/* keep .lg-contact exactly as designed in Login.css (absolute, bottom-left) —
+   only lift it above the animated sheen. Do NOT change its position. */
+.lg-wrap .lg-contact { z-index: 3; }
+
+/* ---------- extra orbs + particles ---------- */
+.lg-wrap .lg-orb.c {
+  width: 160px; height: 160px; top: 42%; left: 8%;
+  background: radial-gradient(circle, rgba(200,155,60,.28), transparent 70%);
+  animation: lgFloat 14s ease-in-out -2s infinite;
+}
+.lg-wrap .lg-orb.d {
+  width: 90px; height: 90px; top: 24%; left: 30%;
+  background: radial-gradient(circle, rgba(255,255,255,.14), transparent 70%);
+  animation: lgPulse 7s ease-in-out infinite;
+}
+.lg-wrap .lg-particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.lg-wrap .lg-particles span {
+  position: absolute; bottom: -12px; width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(200,155,60,.7); box-shadow: 0 0 8px rgba(200,155,60,.6);
+  animation: lgRise 12s linear infinite;
+}
+.lg-wrap .lg-particles span:nth-child(1){ left: 12%; animation-delay: 0s;   }
+.lg-wrap .lg-particles span:nth-child(2){ left: 24%; animation-delay: 2.4s; width: 4px; height: 4px; }
+.lg-wrap .lg-particles span:nth-child(3){ left: 38%; animation-delay: 5s;   }
+.lg-wrap .lg-particles span:nth-child(4){ left: 51%; animation-delay: 1.2s; width: 5px; height: 5px; background: rgba(255,255,255,.6); box-shadow: 0 0 8px rgba(255,255,255,.5); }
+.lg-wrap .lg-particles span:nth-child(5){ left: 63%; animation-delay: 3.6s; }
+.lg-wrap .lg-particles span:nth-child(6){ left: 72%; animation-delay: 6.4s; width: 4px; height: 4px; }
+.lg-wrap .lg-particles span:nth-child(7){ left: 83%; animation-delay: 8s;   }
+.lg-wrap .lg-particles span:nth-child(8){ left: 44%; animation-delay: 9.2s; width: 7px; height: 7px; }
+.lg-wrap .lg-particles span:nth-child(9){ left: 20%; animation-delay: 7s;   background: rgba(255,255,255,.55); box-shadow: 0 0 8px rgba(255,255,255,.5); }
+
+/* ---------- staggered entrance (left) ---------- */
+.lg-wrap .lg-brand   { animation: lgFadeUp .7s cubic-bezier(.2,.7,.2,1) both .05s; }
+.lg-wrap .lg-title   { animation: lgFadeUp .7s cubic-bezier(.2,.7,.2,1) both .18s; }
+.lg-wrap .lg-desc    { animation: lgFadeUp .7s cubic-bezier(.2,.7,.2,1) both .3s;  }
+.lg-wrap .lg-feat    { animation: lgFadeLeft .6s cubic-bezier(.2,.7,.2,1) both; }
+.lg-wrap .lg-feat:nth-child(1){ animation-delay: .42s; }
+.lg-wrap .lg-feat:nth-child(2){ animation-delay: .54s; }
+.lg-wrap .lg-feat:nth-child(3){ animation-delay: .66s; }
+.lg-wrap .lg-contact { animation: lgFadeIn 1s ease both .9s; }
+
+/* emblem: float + glow (entrance handled by .lg-brand wrapper) */
+.lg-wrap .lg-emblem { animation: lgEmblem 6s ease-in-out infinite, lgEmblemGlow 5s ease-in-out infinite; will-change: transform, filter; }
+
+/* ICST word in navy blue (with a soft halo for legibility on the image) */
+.lg-wrap .lg-title .lg-icst {
+  color: #0F234A;
+  text-shadow: 0 0 20px rgba(255,255,255,.45), 0 2px 6px rgba(0,0,0,.28);
+}
+
+/* gold word shimmer in the title */
+.lg-wrap .lg-title .g {
+  background: linear-gradient(90deg, #C89B3C 0%, #f3d488 25%, #C89B3C 50%, #f3d488 75%, #C89B3C 100%);
+  background-size: 200% auto; -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: lgShimmer 4.5s linear infinite;
+}
+
+/* gold divider gentle glow */
+.lg-wrap .lg-divider .fill-gold { animation: lgDividerGlow 5s ease-in-out infinite; transform-origin: center; }
+
+/* ---------- NAVY (#0F234A) accents ---------- */
+/* navy curved band that sits just before the gold divider */
+.lg-wrap .lg-divider .fill-navy { fill: #0F234A; animation: lgDividerGlow 6s ease-in-out .8s infinite; transform-origin: center; }
+@keyframes lgNavyGlow { 0%,100% { opacity: .92; } 50% { opacity: 1; filter: drop-shadow(0 0 10px rgba(15,35,74,.55)); } }
+.lg-wrap .lg-divider .fill-navy { animation: lgNavyGlow 6s ease-in-out .8s infinite; }
+/* a subtle navy orb for depth */
+.lg-wrap .lg-orb.d { background: radial-gradient(circle, rgba(15,35,74,.5), transparent 70%); }
+/* a couple of navy particles in the mix */
+.lg-wrap .lg-particles span:nth-child(4){ background: rgba(15,35,74,.85); box-shadow: 0 0 9px rgba(15,35,74,.7); }
+.lg-wrap .lg-particles span:nth-child(9){ background: rgba(15,35,74,.85); box-shadow: 0 0 9px rgba(15,35,74,.7); }
+
+/* feature chips lift on hover */
+.lg-wrap .lg-feat .fchip { transition: transform .25s ease, box-shadow .25s ease; }
+.lg-wrap .lg-feat:hover .fchip { transform: translateY(-3px) scale(1.06); box-shadow: 0 10px 22px rgba(200,155,60,.35); }
+
+/* ---------- right panel: card + fields ---------- */
+.lg-wrap .lg-card { animation: lgFadeUp .6s cubic-bezier(.2,.7,.2,1) both .15s; }
+.lg-wrap .lg-role { transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; }
+.lg-wrap .lg-role:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15,23,43,.1); }
+.lg-wrap .lg-role.active { animation: lgPop .3s ease; }
+@keyframes lgPop { 0% { transform: scale(.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+
+/* input focus: lift + gold ring + icon tint */
+.lg-wrap .lg-field { transition: transform .2s ease, box-shadow .2s ease; border-radius: 12px; }
+.lg-wrap .lg-field:focus-within { transform: translateY(-1px); box-shadow: 0 0 0 3px rgba(200,155,60,.28), 0 10px 24px rgba(139,30,63,.12); }
+.lg-wrap .lg-field:focus-within .fi { color: #C89B3C; transition: color .2s ease; }
+
+/* sign-in button: sweeping shine + press */
+.lg-wrap .lg-btn { position: relative; overflow: hidden; }
+.lg-wrap .lg-btn::before {
+  content: ""; position: absolute; top: 0; left: -70%; width: 55%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent);
+  transform: skewX(-18deg); animation: lgBtnShine 3.6s ease-in-out 1.5s infinite;
+}
+.lg-wrap .lg-btn:hover::before { animation: lgBtnShine 1s ease; }
+.lg-wrap .lg-btn:active { transform: translateY(0) scale(.985); }
+.lg-wrap .lg-btn > * { position: relative; z-index: 1; }
+
+/* contact links: gold hover */
+.lg-wrap .lg-contact .item { transition: color .2s ease, transform .2s ease; }
+.lg-wrap .lg-contact .item:hover { color: #C89B3C !important; transform: translateY(-1px); }
+
+/* theme toggle bounce on hover */
+.lg-wrap .lg-theme { transition: transform .2s ease, box-shadow .2s ease; }
+.lg-wrap .lg-theme:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(139,30,63,.35); }
+
+/* ---------- accessibility: respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .lg-wrap *, .lg-wrap *::before, .lg-wrap *::after { animation: none !important; }
+  .lg-wrap .lg-brand, .lg-wrap .lg-title, .lg-wrap .lg-desc,
+  .lg-wrap .lg-feat, .lg-wrap .lg-contact, .lg-wrap .lg-card { opacity: 1 !important; transform: none !important; }
+  .lg-wrap .lg-title .g { -webkit-text-fill-color: initial; color: #C89B3C; }
+}
